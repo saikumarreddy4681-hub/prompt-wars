@@ -1,4 +1,5 @@
 require('dotenv').config();
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -22,15 +23,29 @@ const publicRoutes = require('./routes/publicRoutes');
 
 const createApp = () => {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
+      contentSecurityPolicy: false,
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
+
+  const allowedOrigins = [
+    process.env.CLIENT_URL,
+    process.env.RENDER_EXTERNAL_URL,
+    'http://localhost:5173',
+  ].filter(Boolean);
+
   app.use(
     cors({
-      origin: process.env.CLIENT_URL || 'http://localhost:5173',
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(null, true);
+      },
       credentials: true,
     })
   );
@@ -51,9 +66,22 @@ const createApp = () => {
   app.use('/api/recovery', recoveryRoutes);
   app.use('/api/admin', adminRoutes);
 
-  app.use((_req, res) => {
+  app.use('/api', (_req, res) => {
     res.status(404).json({ success: false, message: 'API route not found.' });
   });
+
+  // Serve built React frontend in full-stack / Render production mode
+  const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
+  if (fs.existsSync(path.join(frontendDist, 'index.html'))) {
+    app.use(express.static(frontendDist));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  } else {
+    app.use((_req, res) => {
+      res.status(404).json({ success: false, message: 'API route not found.' });
+    });
+  }
 
   app.use(errorHandler);
   return app;
@@ -71,7 +99,7 @@ const startServer = async () => {
   const app = createApp();
   const PORT = Number(process.env.PORT) || 5000;
   app.listen(PORT, () => {
-    console.log(`The Lost & Found Detective backend running on http://localhost:${PORT}`);
+    console.log(`The Lost & Found Detective running on http://localhost:${PORT}`);
   });
 };
 

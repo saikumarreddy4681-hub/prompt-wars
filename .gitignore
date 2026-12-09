@@ -1,6 +1,7 @@
 **/node_modules/
 **/dist/
 **/.env
+.netlify/
 lost-found-detective/backend/uploads/*
 !lost-found-detective/backend/uploads/demo/
 .DS_Store

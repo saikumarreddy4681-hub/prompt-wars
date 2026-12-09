@@ -7,6 +7,8 @@
     "dev:backend": "npm --prefix lost-found-detective/backend run dev",
     "dev:frontend": "npm --prefix lost-found-detective/frontend run dev",
     "test": "npm --prefix lost-found-detective/backend test",
-    "build": "npm --prefix lost-found-detective/frontend run build"
+    "build": "npm --prefix lost-found-detective/frontend run build",
+    "build:render": "npm --prefix lost-found-detective/backend install && npm --prefix lost-found-detective/frontend install && npm --prefix lost-found-detective/frontend run build",
+    "start:render": "npm --prefix lost-found-detective/backend start"
   }
 }

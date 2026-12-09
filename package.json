@@ -1,0 +1,12 @@
+{
+  "name": "au-x-prompt-wars-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix lost-found-detective run dev",
+    "dev:backend": "npm --prefix lost-found-detective/backend run dev",
+    "dev:frontend": "npm --prefix lost-found-detective/frontend run dev",
+    "test": "npm --prefix lost-found-detective/backend test",
+    "build": "npm --prefix lost-found-detective/frontend run build"
+  }
+}

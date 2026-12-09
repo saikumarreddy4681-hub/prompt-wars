@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html[data-theme='cyber-navy'] {
+  --bg-main: #080d1b;
+  --bg-sidebar: rgba(13, 20, 38, 0.96);
+  --bg-card: rgba(18, 29, 51, 0.84);
+  --bg-card-strong: rgba(18, 29, 51, 0.95);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(34, 211, 238, 0.28);
+  --grid-line-a: rgba(34, 211, 238, 0.045);
+  --grid-line-b: rgba(59, 130, 246, 0.045);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+html[data-theme='aurora-emerald'] {
+  --bg-main: #041210;
+  --bg-sidebar: rgba(7, 25, 22, 0.96);
+  --bg-card: rgba(11, 36, 31, 0.84);
+  --bg-card-strong: rgba(13, 42, 36, 0.95);
+  --border-subtle: rgba(52, 211, 153, 0.18);
+  --border-strong: rgba(16, 185, 129, 0.38);
+  --grid-line-a: rgba(16, 185, 129, 0.06);
+  --grid-line-b: rgba(34, 211, 238, 0.05);
+  --text-main: #ecfdf5;
+  --text-muted: #99d5c4;
+}
+
+html[data-theme='royal-midnight'] {
+  --bg-main: #0b0719;
+  --bg-sidebar: rgba(17, 11, 38, 0.96);
+  --bg-card: rgba(25, 16, 54, 0.84);
+  --bg-card-strong: rgba(30, 19, 64, 0.95);
+  --border-subtle: rgba(167, 139, 250, 0.18);
+  --border-strong: rgba(236, 72, 153, 0.34);
+  --grid-line-a: rgba(139, 92, 246, 0.06);
+  --grid-line-b: rgba(236, 72, 153, 0.045);
+  --text-main: #f5f3ff;
+  --text-muted: #b4a7d6;
+}
+
+html[data-theme='arctic-light'] {
+  --bg-main: #eef3f9;
+  --bg-sidebar: rgba(255, 255, 255, 0.96);
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-strong: rgba(255, 255, 255, 0.98);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(37, 99, 235, 0.28);
+  --grid-line-a: rgba(37, 99, 235, 0.055);
+  --grid-line-b: rgba(14, 165, 233, 0.055);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.detective-grid {
+  background-color: var(--bg-main);
+  background-image:
+    linear-gradient(to right, var(--grid-line-a) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-b) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-card-strong {
+  background: var(--bg-card-strong);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+}
+
+/* Surface & text legibility adjustments for Arctic Daylight theme */
+html[data-theme='arctic-light'] aside,
+html[data-theme='arctic-light'] header {
+  background-color: var(--bg-sidebar) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='arctic-light'] .text-white,
+html[data-theme='arctic-light'] .text-\[\#F8FAFC\],
+html[data-theme='arctic-light'] .text-slate-100,
+html[data-theme='arctic-light'] .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html[data-theme='arctic-light'] .text-\[\#94A3B8\],
+html[data-theme='arctic-light'] .text-slate-300,
+html[data-theme='arctic-light'] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme='arctic-light'] .bg-gradient-to-r.text-white,
+html[data-theme='arctic-light'] button.bg-gradient-to-r,
+html[data-theme='arctic-light'] a.bg-gradient-to-r {
+  color: #ffffff !important;
+}
+
+html[data-theme='arctic-light'] input,
+html[data-theme='arctic-light'] textarea,
+html[data-theme='arctic-light'] select {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme='arctic-light'] .bg-\[\#080D1B\]\/80,
+html[data-theme='arctic-light'] .bg-\[\#080D1B\]\/85,
+html[data-theme='arctic-light'] .bg-\[\#080D1B\]\/75,
+html[data-theme='arctic-light'] .bg-\[\#080D1B\]\/70,
+html[data-theme='arctic-light'] .bg-slate-900\/70,
+html[data-theme='arctic-light'] .bg-slate-900\/80 {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 3.2s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}

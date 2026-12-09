@@ -1,0 +1,30 @@
+const express = require('express');
+const router = express.Router();
+const adminController = require('../controllers/adminController');
+const recoveryController = require('../controllers/recoveryController');
+const { protect, authorize } = require('../middleware/auth');
+
+router.use(protect, authorize('admin'));
+router.get('/dashboard', adminController.getDashboard);
+router.get('/analytics', adminController.getDashboard);
+router.get('/users', adminController.getUsers);
+router.get('/students', adminController.getStudents);
+router.patch('/users/:id', adminController.updateUser);
+router.get('/reports', adminController.getReports);
+router.get('/lost-reports', adminController.getLostReports);
+router.get('/found-reports', adminController.getFoundReports);
+router.patch('/reports/:type/:id/flag', adminController.flagReport);
+router.get('/matches', adminController.getMatches);
+router.patch('/matches/:id', adminController.updateMatchStatus);
+router.get('/verifications', adminController.getVerifications);
+router.patch('/verifications/:id', adminController.reviewVerification);
+router.get('/recovery', adminController.getRecoveriesAdmin);
+router.patch('/recovery/:id', recoveryController.updateRecoveryStatus);
+router.get('/agents/activity', adminController.getAgentsActivityAdmin);
+router.get('/categories', adminController.getCategories);
+router.post('/categories', adminController.createCategory);
+router.delete('/categories/:id', adminController.deleteCategory);
+router.get('/weights', adminController.getWeights);
+router.put('/weights', adminController.updateWeights);
+
+module.exports = router;
